@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Mis compras</h2>
+
+{% for order in object_list %}
+    <div>
+        <h3>
+            Orden #{{ order.id }} — {{ order.get_status_display }}
+        </h3>
+
+        <ul>
+            {% for item in order.items.all %}
+                <li>
+                    {{ item.product.name }} —
+                    {{ item.quantity }} x ${{ item.price }}
+
+                    {% if order.status == order.CART %}
+                        <form method="post" action="{% url 'products:remove_from_cart' item.id %}">
+                            {% csrf_token %}
+                            <button type="submit">Eliminar</button>
+                        </form>
+                    {% endif %}
+
+                    {% if order.status == "PENDING" %}
+                        <form method="post" action="{% url "products:checkout" order.id %}">
+                            {% csrf_token %}
+                            <button>Finalizar compra</button>
+                        </form>
+                    {% endif %}
+
+                </li>
+            {% endfor %}
+        </ul>
+
+        <strong>Total: ${{ order.calculate_total }}</strong>
+    </div>
+
+    <hr>
+{% empty %}
+    <p>No tenés compras todavía.</p>
+{% endfor %}
+
+{% endblock %}

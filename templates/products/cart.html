@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.cart-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 24px;
+    background: #111827;
+    border-radius: 12px;
+    color: #e5e7eb;
+}
+
+.cart-container h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    color: #38bdf8;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #1f2933;
+    border-radius: 8px;
+}
+
+.cart-item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-item-info span:first-child {
+    font-weight: bold;
+}
+
+.cart-item-info span:last-child {
+    color: #9ca3af;
+    font-size: 0.9em;
+}
+
+.cart-item form button {
+    background: #ef4444;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+.cart-item form button:hover {
+    background: #dc2626;
+}
+
+.cart-footer {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.cart-total {
+    font-size: 1.3em;
+    margin-bottom: 16px;
+}
+
+.checkout-btn {
+    background: #22c55e;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    color: #022c22;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+.checkout-btn:hover {
+    background: #16a34a;
+}
+
+.empty-cart {
+    text-align: center;
+    color: #9ca3af;
+    margin-top: 40px;
+}
+</style>
+
+<div class="cart-container">
+    <h2>🛒 Mi carrito</h2>
+
+    {% if order %}
+        {% for item in order.items.all %}
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <span>{{ item.product.name }}</span>
+                    <span>{{ item.quantity }} × ${{ item.price }}</span>
+                </div>
+
+                <form method="post" action="{% url 'products:remove_from_cart' item.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Eliminar</button>
+                </form>
+            </div>
+        {% endfor %}
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                Total: ${{ order.calculate_total }}
+            </div>
+
+            <form method="post" action="{% url 'products:checkout' order.id %}">
+                {% csrf_token %}
+                <button class="checkout-btn" type="submit">
+                    Finalizar compra
+                </button>
+            </form>
+        </div>
+    {% else %}
+        <p class="empty-cart">Tu carrito está vacío.</p>
+    {% endif %}
+</div>
+{% endblock %}
+

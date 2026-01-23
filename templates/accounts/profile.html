@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Perfil</h1>
+
+{% if user.profile.avatar %}
+<img src="{{ user.profile.avatar.url }}" width="150">
+{% endif %}
+
+<p>Usuario: {{ user.username }}</p>
+<p>Email: {{ user.email }}</p>
+<p>{{ user.profile.bio }}</p>
+
+<a href="{% url 'accounts:edit_profile' %}">Editar perfil</a>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bellos Recuerdos</title>
+
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="/" class="logo">Bellos Recuerdos</a>
+        <a href="/products/">Productos</a>
+    </div>
+
+    <div class="nav-right">
+        {% if user.is_authenticated %}
+            <span class="welcome">Hola {{ user.username }}</span>
+            <a href="{% url 'products:cart' %}">Carrito</a>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="link-button">Salir</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Ingresar</a>
+            <a href="{% url 'accounts:signup' %}">Registrarse</a>
+        {% endif %}
+    </div>
+</nav>
+
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>
+
