@@ -3,6 +3,6 @@ from .models import Product
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ("name", "category", "price", "stock", "created_at")
-    list_filter = ("category",)
+    list_display = ("name", "price", "stock")
+    list_filter = ("stock",)
     search_fields = ("name",)

@@ -12,7 +12,7 @@ from .views import (
 app_name = "products"
 
 urlpatterns = [
-    path("", ProductListView.as_view(), name="product_list"),
+    path("", ProductListView.as_view(), name="products:product_list"),
     path("<int:pk>/", ProductDetailView.as_view(), name="product_detail"),
     path("buy/<int:pk>/", buy_product, name="buy_product"),
 

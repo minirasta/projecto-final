@@ -11,12 +11,14 @@ class Order(models.Model):
     PENDING = "pending"
     PAID = "paid"
     CANCELED = "canceled"
+    COMPLETED = "COMPLETED"
 
     STATUS_CHOICES = [
         (CART, "Carrito"),
         (PENDING, "Pendiente"),
         (PAID, "Pagado"),
         (CANCELED, "Cancelado"),
+        (COMPLETED, "Completada"),
     ]
 
     user = models.ForeignKey(User, on_delete=models.CASCADE)
